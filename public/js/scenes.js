@@ -3,7 +3,6 @@
 // Wide screens show the whole app. Smaller ones show part of it and the camera follows the action.
 import { scripts } from './scene-scripts.js'
 
-const WIDTH = 1280
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const STOP = Symbol('stop')
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
@@ -16,6 +15,7 @@ document.querySelectorAll('[data-scene]').forEach((root) => {
   const button = root.querySelector('.scene__toggle')
   if (!script || !view || !app) return
   const first = app.innerHTML
+  const WIDTH = app.offsetWidth // 1280 for most apps; the homepage desk is wider
   const height = app.offsetHeight
 
   // ---- camera
@@ -40,12 +40,17 @@ document.querySelectorAll('[data-scene]').forEach((root) => {
       const clamp = (v, max) => Math.max(0, Math.min(v, Math.max(0, max)))
       x = clamp(t.w > vw - 24 ? t.x - 12 : t.x + t.w / 2 - vw / 2, WIDTH - vw)
       y = clamp(t.h > vh - 24 ? t.y - 12 : t.y + t.h / 2 - vh / 2, height - vh)
+    } else if (wide && target?.isConnected && view.clientHeight < height * scale - 1) {
+      // A wide view shorter than the app: the whole width shows and the camera only moves up and down.
+      const t = box(target)
+      const vh = view.clientHeight / scale
+      y = Math.max(0, Math.min(t.h > vh - 24 ? t.y - 12 : t.y + t.h / 2 - vh / 2, height - vh))
     }
     app.style.transform = `translate(${-x * scale}px, ${-y * scale}px) scale(${scale})`
   }
   const fit = () => {
     const w = view.clientWidth
-    wide = w >= 880
+    wide = w >= WIDTH * 0.6875 // 880 for a 1280 app: below that the text gets too small to read whole
     scale = wide ? w / WIDTH : 0.86
     aim()
   }

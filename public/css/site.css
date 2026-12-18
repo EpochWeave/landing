@@ -53,45 +53,8 @@
 }
 @media (min-width: 1024px) and (max-width: 1199px) { .builds .panel { --p-h: max(330px, calc((200svh - 680px) / 2)); } }
 
-/* ------------------------------------------------------------ the example system */
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
-.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-.app .app__rows { grid-template-columns: minmax(0, 1fr); }
-.job { font-size: 13px; line-height: 20px; color: var(--ink); }
-.job__bar { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 24px; border-bottom: 1px solid var(--u-line); font-weight: 500; }
-.job__state { padding: 2px 10px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); }
-.job__body { padding: 24px; display: grid; gap: 20px; }
-.job__title { font: 500 22px/28px var(--font-display); letter-spacing: -0.02em; }
-.job__stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
-.job__stages li { border-top: 4px solid color-mix(in oklab, var(--ink) 12%, transparent); padding-top: 8px; }
-.job__stages .is-done { border-color: var(--ink); color: var(--ink); }
-.job__stages .is-now { border-color: var(--accent); color: var(--ink); font-weight: 500; }
-.job__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0; }
-.job__facts dt { color: var(--muted); }
-.job__facts dd { margin: 0; font-weight: 500; font-size: 14px; }
-.job__sub { font-weight: 500; padding-top: 16px; border-top: 1px solid var(--u-line); }
-.job__log { display: grid; gap: 14px; margin: -8px 0 0; padding: 0; list-style: none; }
-.job__log li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
-@media (min-width: 640px) and (max-width: 1279px) and (max-height: 1100px) { .job__log li:nth-child(n+3) { display: none; } }
-.job__log li > :first-child { color: var(--muted); }
-@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-@media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
-  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-}
-@media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
-  .job__stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .job__bar, .job__body { padding-inline: 16px; }
-  .job__facts { gap: 12px 16px; }
-}
+/* ------------------------------------------------------------ the example system: the desk recording (public/css/solutions.css) */
+.system__live { margin-top: var(--s-7); }
 
 /* ------------------------------------------------------------ audience */
 @media (min-width: 1024px) {
@@ -253,7 +216,6 @@
   main > .section > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
 @media (min-width: 1024px) and (max-height: 899px) {
-  .app.fill { min-height: 440px; }
   #industries .fill { min-height: 480px; }
   .examples__frame.fill { min-height: 400px; }
   .process__photo.fill { min-height: 300px; }

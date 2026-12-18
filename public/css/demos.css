@@ -42,18 +42,7 @@
 .pay__rows li { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--u-line); }
 .pay__rows small { display: block; font: 400 12px/16px var(--font-mono); color: var(--u-muted); }
 
-/* ------------------------------------------------------------ operations desk (custom system) */
-.ops__cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.ops__cmp :is(th, td) { padding: 9px 12px 9px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--u-line); }
-.ops__cmp thead th { color: var(--muted); }
-.ops__cmp .is-bad td { font-weight: 600; background: linear-gradient(#fdeec4, #fdeec4) no-repeat 0 50% / calc(100% - 12px) 26px; }
-.ops__cmp .is-bad td:last-child { background-size: 100% 26px; }
-.ops__next { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 8px; background: #fdf3d8; }
-.ops__yes { flex: none; padding: 8px 14px; border-radius: 8px; background: var(--p-ink); color: #fff; font-weight: 500; }
-
 /* ------------------------------------------------------------ savings calculator */
-.app .ui-win__st.is-you { background: #fdeec4; color: #6a4600; box-shadow: none; }
-.app .ui-win__st.is-you::before { background: #b87a00; }
 
 .savings { display: grid; gap: var(--s-6); }
 .savings__row { display: grid; gap: 4px; }
