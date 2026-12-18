@@ -156,9 +156,9 @@ Don't try to implement everything at once. Here's a phased approach:
 - Build AI into client workflows
 - Measure ROI
 
-### Real-World Impact
+### What the Change Could Look Like
 
-Here's what agencies are seeing:
+These are illustrative scenarios with made-up numbers, not client results:
 
 **Content Agency:**
 - Before: 2 writers, 20 blog posts/month

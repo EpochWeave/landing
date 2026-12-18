@@ -1,48 +1,50 @@
-import tailwindcss from '@tailwindcss/vite'
+import { copyFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { getBlogPosts } from './app/utils/blog'
+import { services } from './app/utils/services'
+import { solutions } from './app/utils/solutions'
 import { site } from './app/utils/site'
 
 const blogRoutes = getBlogPosts().map(post => `/blog/${post.slug}`)
+const serviceRoutes = services.map(service => `/services/${service.slug}`)
+const solutionRoutes = solutions.map(solution => `/solutions/${solution.slug}`)
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
-  modules: ['@vueuse/motion/nuxt', '@nuxt/icon', '@nuxtjs/sitemap'],
+  devtools: { enabled: false },
+  modules: ['@nuxtjs/sitemap'],
   runtimeConfig: {
     public: {
-      web3formsKey: ''
+      // NUXT_PUBLIC_CONTACT_API_URL. Read at build time: every page is prerendered.
+      contactApiUrl: ''
     }
   },
-  css: ['~/assets/css/main.css'],
-  vite: {
-    plugins: [tailwindcss()]
+  // The site ships as plain HTML. Interaction (nav, tabs, forms, motion) comes from
+  // the design kit in public/assets and public/js, so Vue never hydrates the page.
+  // Don't rely on client-side Vue (ref, onMounted) inside components.
+  features: {
+    noScripts: true
   },
-  icon: {
-    serverBundle: {
-      collections: ['material-symbols']
-    }
-  },
-  app: {
-    head: {
-      link: [
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap'
-        }
-      ]
-    }
-  },
-  // Every route is prerendered to static HTML (with full blog content) on
-  // both `nuxt build` and `nuxt generate`.
+  // Every route is prerendered to static HTML on both `nuxt build` and `nuxt generate`.
   routeRules: {
     '/**': { prerender: true }
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', ...blogRoutes],
+      routes: ['/', '/404', '/sitemap.xml', ...serviceRoutes, ...solutionRoutes, ...blogRoutes],
       failOnError: true
+    }
+  },
+  hooks: {
+    // Static hosts serve /404.html for unknown addresses. Nuxt writes an empty shell
+    // there, so replace it with the prerendered page from app/pages/404.vue.
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('prerender:done', () => {
+        const { publicDir } = nitro.options.output
+        copyFileSync(join(publicDir, '404', 'index.html'), join(publicDir, '404.html'))
+      })
     }
   },
   site: {
@@ -51,6 +53,7 @@ export default defineNuxtConfig({
     trailingSlash: false
   },
   sitemap: {
+    exclude: ['/404'],
     urls: () => getBlogPosts().map(post => ({
       loc: `/blog/${post.slug}`,
       lastmod: post.date

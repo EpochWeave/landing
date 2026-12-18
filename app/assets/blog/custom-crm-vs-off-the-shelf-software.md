@@ -138,7 +138,9 @@ You don't have to choose exclusively. Many successful businesses use a hybrid:
 
 This gives you the best of both worlds: speed where it matters, customization where it counts.
 
-### Real-World Examples
+### Three Example Scenarios
+
+These are illustrations, not client results.
 
 **Example 1: Agency that bought off-the-shelf**
 - Process: Standard lead → proposal → close

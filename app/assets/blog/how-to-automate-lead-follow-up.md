@@ -120,7 +120,7 @@ The agencies that win with automated follow-up aren't the ones with the fanciest
 
 ### What This Looks Like in Practice
 
-Here's a real example from a client we worked with:
+Here is an illustrative example, with made-up numbers, of what to measure before and after:
 
 **Before:** 
 - Average response time: 4 hours
@@ -132,7 +132,7 @@ Here's a real example from a client we worked with:
 - Automated sequence: 4 emails over 7 days
 - Lead-to-call rate: 28%
 
-The automation took 4 hours to build. The impact was immediate and compounding.
+Track the same three numbers in your own business for a month before you automate, so you can tell whether it worked.
 
 ### Getting Started
 

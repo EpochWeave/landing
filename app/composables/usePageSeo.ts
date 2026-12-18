@@ -12,7 +12,7 @@ interface PageSeo {
 // Per-route title, description, canonical, Open Graph and Twitter tags.
 export function usePageSeo(seo: PageSeo) {
   const url = absoluteUrl(seo.path)
-  const image = absoluteUrl(seo.image ?? site.defaultImage)
+  const image = absoluteUrl(seo.image ?? site.shareImage)
 
   useHead({
     title: seo.title,

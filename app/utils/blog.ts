@@ -2,6 +2,22 @@ import type { BlogPost } from '../../types/blog'
 
 const blogPosts: BlogPost[] = [
   {
+    slug: 'automate-purchase-order-entry',
+    title: 'How to Automate Purchase Order Entry From Email and PDF',
+    description: 'A practical guide for wholesalers: how AI reads emailed purchase orders, which checks to run before posting, what it costs and where it fails.',
+    date: '2026-12-17',
+    readTime: '7 min read',
+    category: 'Operations'
+  },
+  {
+    slug: 'mpesa-reconciliation-etims',
+    title: 'M-Pesa Reconciliation With eTIMS: A Guide for Kenyan Businesses',
+    description: 'How to match till and paybill payments to invoices automatically, issue eTIMS invoices and keep records that support your 2026 income tax return.',
+    date: '2026-12-17',
+    readTime: '7 min read',
+    category: 'Finance'
+  },
+  {
     slug: 'how-to-automate-lead-follow-up',
     title: 'How to Automate Lead Follow Up Without Losing the Personal Touch',
     description: 'Learn how to set up automated lead follow-up sequences that respond in minutes, not hours, while still feeling personal and human.',
@@ -43,4 +59,9 @@ export function getBlogPosts(): BlogPost[] {
 
 export function getBlogPostBySlug(slug: string): BlogPost | null {
   return blogPosts.find(post => post.slug === slug) || null
+}
+
+// '2026-07-16' -> '16 July 2026'
+export function formatDate(date: string): string {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date))
 }
