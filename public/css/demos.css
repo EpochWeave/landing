@@ -1,0 +1,75 @@
+/* Product demos drawn in HTML (app/components/demo). Colours come from the kit's --u-* and the brand's --p-*. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.tag--ok { background: #e3f1e8; color: #1d5b38; }
+.tag--hold { background: #fdeec4; color: #6a4600; }
+
+/* ------------------------------------------------------------ three-way match */
+.match { width: 100%; font-size: 13px; }
+.match__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.match__table :is(th, td) { padding: 12px 8px; text-align: right; border-bottom: 1px solid var(--u-line); font-weight: 400; }
+.match__table :is(th, td):first-child { text-align: left; padding-left: 16px; }
+.match__table :is(th, td):last-child { padding-right: 16px; }
+.match__table thead th { color: var(--u-muted); }
+.match__table .is-bad > * { background: #fdf3d8; font-weight: 600; }
+.match__note { padding: 14px 16px; line-height: 19px; }
+
+/* ------------------------------------------------------------ phone agent */
+.call { width: 100%; font-size: 13px; line-height: 19px; }
+.call__dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e5b; }
+.call__wave { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 16px; }
+.call__wave i { flex: 1; max-width: 4px; height: var(--h); border-radius: 2px; background: var(--p-accent); animation: call-wave 1.4s ease-in-out calc(var(--i) * -110ms) 3 alternate; }
+@keyframes call-wave { to { transform: scaleY(.35); } }
+.call__said { padding: 0 16px 10px; }
+.call__said b { display: block; font-weight: 500; color: var(--u-muted); }
+.call__acts { margin: 2px 0 0; padding: 10px 16px 14px; list-style: none; border-top: 1px solid var(--u-line); display: grid; gap: 6px; }
+.call__acts li { display: flex; align-items: center; gap: 8px; }
+.call__acts svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #1d7a45; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .call__wave i { animation: none; } }
+
+/* ------------------------------------------------------------ company knowledge */
+.know { width: 100%; font-size: 13px; line-height: 19px; }
+.know__body { display: grid; gap: 12px; padding: 14px 16px 16px; }
+.know__q { justify-self: end; padding: 8px 12px; border-radius: 12px 12px 3px 12px; background: var(--p-ink); color: #fff; }
+.know__src { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.know__src li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--u-line); border-radius: 8px; font-weight: 500; }
+.know__src small { display: block; font-size: 12px; font-weight: 400; color: var(--u-muted); }
+.know__foot { color: var(--u-muted); }
+
+/* ------------------------------------------------------------ payments */
+.pay { width: 100%; font-size: 13px; line-height: 18px; }
+.pay__rows { margin: 0; padding: 0 16px; list-style: none; }
+.pay__rows li { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--u-line); }
+.pay__rows small { display: block; font: 400 12px/16px var(--font-mono); color: var(--u-muted); }
+
+/* ------------------------------------------------------------ operations desk (custom system) */
+.ops__cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ops__cmp :is(th, td) { padding: 9px 12px 9px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--u-line); }
+.ops__cmp thead th { color: var(--muted); }
+.ops__cmp .is-bad td { font-weight: 600; background: linear-gradient(#fdeec4, #fdeec4) no-repeat 0 50% / calc(100% - 12px) 26px; }
+.ops__cmp .is-bad td:last-child { background-size: 100% 26px; }
+.ops__next { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 8px; background: #fdf3d8; }
+.ops__yes { flex: none; padding: 8px 14px; border-radius: 8px; background: var(--p-ink); color: #fff; font-weight: 500; }
+
+/* ------------------------------------------------------------ savings calculator */
+.app .ui-win__st.is-you { background: #fdeec4; color: #6a4600; box-shadow: none; }
+.app .ui-win__st.is-you::before { background: #b87a00; }
+
+.savings { display: grid; gap: var(--s-6); }
+.savings__row { display: grid; gap: 4px; }
+.savings__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.savings__top output { font: 500 24px/1.2 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.savings input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; --track: linear-gradient(to right, var(--p-ink) var(--fill, 30%), #d5dde4 var(--fill, 30%)); }
+.savings input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.savings input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.savings input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border: 3px solid #fff; border-radius: 50%; background: var(--p-ink); box-shadow: 0 1px 5px rgb(26 37 48 / .35); }
+.savings input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%; background: var(--p-ink); box-shadow: 0 1px 5px rgb(26 37 48 / .35); }
+.card.savings__result { border: 0; display: grid; align-content: space-between; gap: var(--s-6); padding: var(--s-7); border-radius: var(--r-lg); background: radial-gradient(100% 90% at 50% 110%, #4a5f78, transparent 80%), var(--p-inv-bg); color: #fff; min-height: 440px; }
+.savings__result .savings__big { display: block; color: var(--p-accent); margin-bottom: var(--s-3); font: 500 clamp(40px, 4.4vw, 62px)/1 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.savings__result .btn--primary { background: var(--p-accent); color: var(--p-ink); }
+.savings__result .btn--primary:hover { background: #ffd055; }
+.savings__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 0; }
+.savings__facts dt { font-size: 15px; }
+.savings__facts dd { margin: 4px 0 0; font: 500 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+@media (max-width: 639px) { .card.savings__result { padding: var(--s-5); min-height: 0; } .savings { gap: var(--s-4); } }
+@media (min-width: 1024px) and (min-height: 850px) { .card.savings__result { min-height: 560px; } }

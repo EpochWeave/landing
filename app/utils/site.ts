@@ -4,17 +4,18 @@ export const site = {
   name: 'EpochWeave',
   // Canonical origin. Always www, no trailing slash.
   url: 'https://www.epochweave.com',
-  // TODO(Vincent): replace with your full legal name. This one value feeds the
-  // Terms, Privacy Policy, blog bylines, and the founder section.
-  ownerName: 'Vincent',
-  // TODO(Vincent): replace with your own 2-3 sentence bio.
-  ownerBio: 'Vincent founded EpochWeave to help small service businesses stop losing hours to manual admin. He scopes, builds, and supports every automation personally, from the first call through ongoing care.',
+  // Full legal name. Feeds the Terms, Privacy Policy, blog bylines and the About page.
+  ownerName: 'Vincent Ndegwa',
   ownerRole: 'Founder, EpochWeave',
   location: 'Nairobi, Kenya',
   email: 'hello@epochweave.com',
   calLink: 'https://cal.com/epochweave/call-30',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61592023613388',
-  defaultImage: '/logos/logo-bg-none.png'
+  logo: '/logos/logo-bg-none.png',
+  // 1200x630 card shown when a page is shared
+  shareImage: '/share.jpg',
+  // The one call to action: same words on every button and on the form
+  cta: 'Get a free test run'
 }
 
 export function absoluteUrl(path = '/'): string {
